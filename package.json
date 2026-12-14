@@ -1,0 +1,13 @@
+{
+  "name": "slate-universal-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portable extraction of the Slate Universal Preview application.",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node tests/static-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
