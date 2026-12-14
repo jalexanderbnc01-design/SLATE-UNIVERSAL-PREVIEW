@@ -24,17 +24,25 @@ Then open `http://127.0.0.1:4173` and use **Import files** or **Add file**. Loca
 - Honest fallback UI for unsupported formats; imported HTML is rendered as text rather than executed.
 - Responsive rails and stage layout; zoom and fit controls for applicable previews.
 
-Supported formats and limitations are listed in [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md).
+Supported formats and limitations are listed in [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md). Desktop host, Windows file associations, and packaging details are documented in [docs/DESKTOP_AND_PACKAGING.md](docs/DESKTOP_AND_PACKAGING.md).
 
 ## Architecture
 
-`src/index.html` is the preserved approved presentation and interaction source. It contains the render dispatch, local-file adapter, state cleanup, and renderer implementations in one portable static document. This mirrors the existing implementation rather than introducing a framework or duplicate runtime.
+Slate Universal Preview runs identically as a browser SPA (`npm run dev` / `npm run build`) and inside an Electron Windows desktop host (`electron/main.ts` + `src/adapters/universalHost.ts`). Browser compatibility is strictly preserved across all renderers and services.
 
-In Slate, `SlateUniversalPreviewWindow.js` owns window lifecycle and loads this application in an iframe. The Slate-only bridge turns an authorized File Bridge response into the same file-picker event used by local imports. The standalone extraction removes that bridge because the browser File API is its portable adapter.
+In Slate, `SlateUniversalPreviewWindow.js` / `SlatePreviewBridge` integrates with File Browser, Evidence, Notes, Asset Manager, Workspace, and AI modules over origin-validated `postMessage` and programmatic bridge APIs.
+
+## Windows Desktop & Packaging
+
+```bash
+npm run electron:build   # Build web bundle (dist/) and Electron host (dist-electron/)
+npm run dist:win         # Build Windows NSIS installer (run on Windows)
+npm run dist:portable    # Build portable Windows executable
+```
 
 ## Samples and testing
 
-`public/samples/` contains synthetic, redistribution-safe test files: tone audio, generated test-pattern video, PDF, image, text, CSV, and JSON. They are optional; choose them through the importer to exercise each renderer.
+`public/samples/` contains synthetic, redistribution-safe test files: tone audio, generated test-pattern video, PDF, image, text, CSV, and JSON.
 
 ```bash
 npm test

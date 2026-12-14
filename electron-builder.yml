@@ -1,0 +1,62 @@
+appId: com.slate.universalpreview
+productName: Slate Universal Preview
+copyright: Copyright © 2026 Slate Systems
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/samples/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icons/icon.ico
+  artifactName: "${productName}.${ext}"
+  publisherName: Slate Systems
+  verifyUpdateCodeSignature: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Slate Universal Preview
+  installerIcon: build/icons/icon.ico
+  uninstallerIcon: build/icons/icon.ico
+  artifactName: "${productName} Setup.${ext}"
+  include: build/installer/slate-associations.nsh
+portable:
+  artifactName: "${productName}.${ext}"
+fileAssociations:
+  - ext: [png, jpg, jpeg, webp, bmp, gif, ico, avif, svg]
+    name: Slate Image & Vector
+    role: Viewer
+  - ext: [pdf, docx, md, mdx, txt, log, tex, rst]
+    name: Slate Document
+    role: Viewer
+  - ext: [xlsx, xls, ods, csv, tsv]
+    name: Slate Spreadsheet
+    role: Viewer
+  - ext: [mp3, wav, ogg, aac, m4a, flac, opus, mp4, webm, mov, m4v]
+    name: Slate Media
+    role: Viewer
+  - ext: [json, xml, yaml, yml, toml, ini, html, htm, css, js, jsx, ts, tsx, py, rs, go, sql]
+    name: Slate Code & Structured Data
+    role: Viewer
+  - ext: [glb, gltf, obj, stl, fbx, ply, dae, 3mf, hdr, exr, tga]
+    name: Slate 3D Model & Texture
+    role: Viewer
+  - ext: [dxf, ifc, las, pcd, xyz, geojson, kml, kmz, shp, gpkg]
+    name: Slate CAD / BIM / GIS
+    role: Viewer
+  - ext: [zip, db, sqlite, sqlite3, ttf, otf, woff, eml, mbox]
+    name: Slate Archive, Database & Font
+    role: Viewer
